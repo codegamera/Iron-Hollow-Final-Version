@@ -1,0 +1,8 @@
+{
+  "name": "iron-hollow-rooms",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {"start": "node relay.cjs"},
+  "engines": {"node": ">=22 <25"},
+  "dependencies": {"ws":"8.23.4"}
+}

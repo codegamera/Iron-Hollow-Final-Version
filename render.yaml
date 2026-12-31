@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: iron-hollow-rooms
+    runtime: node
+    plan: free
+    numInstances: 1
+    buildCommand: npm install --omit=dev --ignore-scripts
+    startCommand: node relay.cjs
+    healthCheckPath: /health
+    autoDeployTrigger: off
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://hankpuyang.github.io
