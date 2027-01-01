@@ -1171,7 +1171,44 @@ kbd{display:inline-grid;place-items:center;box-sizing:border-box;min-width:2em;h
 #bootScreen.over{opacity:0;pointer-events:none;transition:opacity .3s}
 </style>
 
-</head>
+<style>
+#squadKit{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;border-left:3px solid var(--gold);background:#11150fe6;padding:8px 12px;font:600 clamp(14px,1.8vh,20px) Barlow,sans-serif;letter-spacing:.055em}
+#squadKit label{display:flex;align-items:center;gap:9px;color:#ebd9af}
+#squadKit select{background:#282d23;color:#fff8e7;padding:5px 9px;border:1px solid #9b946d;font:inherit;cursor:pointer}
+#squadKit small{font-size:.87em;color:#dbdaca}
+#squadKit strong{color:var(--gold)}
+@media(max-width:760px),(max-height:510px){#squadKit strong,#squadKit small{display:none}#squadKit{gap:5px 12px;padding:4px 6px}#squadKit select{padding:3px}}
+@media(max-height:720px){#storyPage #chapters{flex:none;grid-auto-rows:auto}}
+</style><style>
+#online #modeSwitch{font:700 clamp(12px,1.65vh,18px) Barlow,sans-serif;letter-spacing:.045em;color:var(--gold);border:1px solid #b79859;padding:.36em .65em;margin:0;height:auto;width:auto;background:#1f211b;white-space:nowrap}
+#online #modeSwitch:hover{background:#423826}
+#online #modeGrid.shortList{grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
+#online #modeGrid.shortList .modeTile{padding:clamp(9px,1.5vh,22px)}
+#online #modeGrid.shortList .modeTile b{font-size:clamp(16px,2.5vh,30px)}
+#online #modeGrid.shortList .modeTile small{white-space:normal}
+#online #modeGrid.shortList .modeGroup,#online #modeGrid.shortList .modeTile:not(.suggested){display:none}
+#orders .changeKit{border-color:#beaa79;color:#fed37b}
+#orders .changeKit[hidden]{display:none}
+@media(max-width:850px),(max-height:560px){#orders{flex-wrap:wrap;max-width:56vw}#orders button.changeKit{padding:.32em .44em}.hostHead{flex-wrap:wrap;gap:.55em}#online #modeGrid.shortList .modeTile{padding:7px}}
+@media(max-width:480px){#orders{max-width:72vw}#online #modeGrid.shortList{grid-template-columns:1fr}}
+#hud.touch #radioLine{top:auto;bottom:4.5%;width:43%;max-width:43%;pointer-events:none}
+#hud.touch #orders:has(#arm0:not([hidden])){max-width:min(46vw,345px);flex-wrap:wrap}
+@media(max-height:520px),(max-width:800px){#hud.touch #orders:has(#arm0:not([hidden])){max-width:202px}#hud.touch #orders button{padding:.33em .46em}#hud.touch #orders .changeKit{min-width:78px}#hud.touch #radioLine{bottom:3%;font-size:12px}}
+@media(orientation:portrait){#hud.touch #radioLine{top:31%;bottom:auto;width:80%;max-width:80%}#hud.touch #note{top:42%}}
+</style><style>
+#play #opCard #patrolOpen{position:absolute;top:0;left:0;z-index:3;display:flex;align-items:center;justify-content:center;width:38%;height:clamp(28px,3.8vh,48px);background:#143837ed;color:#baffde;border:1px solid #77cda69c;font:700 clamp(11px,1.55vh,18px) Barlow,sans-serif;letter-spacing:.05em;padding:0;white-space:nowrap}
+#play #opCard #patrolOpen:hover{background:#246053}
+#play #opCard .ruleSelect{max-width:61%}
+#patrolBrief{margin:auto;box-sizing:border-box;width:min(465px,94vw);max-height:92dvh;overflow:auto;padding:clamp(18px,4vh,36px);color:#f4f0df;background:linear-gradient(135deg,#20332e,#121513 72%);border:1px solid #536a5a;border-top:4px solid #90e8bf;text-align:left;box-shadow:0 25px 80px #0009;font:16px/1.45 Arial,sans-serif}
+#patrolBrief::backdrop{background:#050805c9}
+#patrolBrief small{font:700 14px Barlow,sans-serif;letter-spacing:.14em;color:#a4edc8}
+#patrolBrief h2{margin:8px 0;font:400 clamp(32px,7vh,56px)/1.2 Anton,Impact,sans-serif}
+#patrolBrief p{margin:12px 0;color:#dfdfd4}
+#patrolBrief footer{display:flex;gap:14px;margin-top:20px}
+#patrolBrief button{flex:1;padding:12px 6px;color:white;border:1px solid #ffffff52;font:700 16px Barlow,sans-serif;justify-content:center}
+#patrolBrief #patrolGo{color:#132119;background:#9ce6bd}
+#patrolBrief button:hover{border-color:white;filter:brightness(1.12)}
+</style></head>
 <body><div id="bootScreen" role="status" aria-label="Loading">IRON HOLLOW<i></i></div>
 <svg id="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="gear" viewBox="0 0 24 24"><path d="m10 2-.6 2.4-2.1 1.2L5 5 3 8.5l1.7 1.8v3.3L3 15.5 5 19l2.5-.6 2 1.2L10 22h4l.6-2.4 2.1-1.2 2.3.6 2-3.5-1.7-1.8v-3.3L21 8.5 19 5l-2.5.6-2-1.2L14 2Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
@@ -1223,7 +1260,7 @@ kbd{display:inline-grid;place-items:center;box-sizing:border-box;min-width:2em;h
 <div id="prompt"></div>
 <div id="medHUD" hidden><button id="bandage" aria-label="Use a bandage"><svg><use href="#heart"/></svg><strong></strong><span>B</span></button><small>REALISM</small></div><div id="health"><div><svg><use href="#heart"/></svg><big>100</big></div><div id="bar"><i></i></div></div>
 <div id="ammo"><div><span id="grenades"><svg><use href="#gren"/></svg><b>3</b></span><big>08</big><span id="reserve">/ 64</span></div><strong>M1 GARAND</strong></div>
-<div id="squadInfo" hidden></div><div id="orders" hidden><span id="commandLabel"></span><button data-order="0"><b>3</b> ATTACK</button><button data-order="1"><b>4</b> DEFEND</button><button data-order="2"><b>5</b> FOLLOW</button></div><div id="touch"><button data-act="KeyV" id="knifeKey">KNIFE</button><button data-act="Space">JUMP</button><button data-act="KeyE" hidden id="takeGun">TAKE</button><div id="stick"><i></i></div><button data-act="scope">AIM</button><button data-act="fire">FIRE</button><button data-act="KeyR">R</button><button data-act="KeyG"><svg><use href="#gren"/></svg></button><button data-act="switch">1 / 2</button></div>
+<div id="squadInfo" hidden></div><div id="orders" hidden><span id="commandLabel"></span><button data-order="0"><b>3</b> ATTACK</button><button data-order="1"><b>4</b> DEFEND</button><button data-order="2"><b>5</b> FOLLOW</button><button class="changeKit" id="arm0" hidden></button><button class="changeKit" id="arm1" hidden></button></div><div id="touch"><button data-act="KeyV" id="knifeKey">KNIFE</button><button data-act="Space">JUMP</button><button data-act="KeyE" hidden id="takeGun">TAKE</button><div id="stick"><i></i></div><button data-act="scope">AIM</button><button data-act="fire">FIRE</button><button data-act="KeyR">R</button><button data-act="KeyG"><svg><use href="#gren"/></svg></button><button data-act="switch">1 / 2</button></div>
 </section>
 <section id="home">
 <div class="keyart"></div><canvas id="embers"></canvas>
@@ -1236,6 +1273,7 @@ kbd{display:inline-grid;place-items:center;box-sizing:border-box;min-width:2em;h
 <div class="homeCards">
 <button id="storyBtn" class="homeCard photo" data-page="storyPage"><span class="cardText"><b>STORY MISSIONS</b><small></small></span></button>
 <section id="opCard" class="homeCard" aria-label="Campaign"><div id="opPhoto" class="photo"></div>
+<button id="patrolOpen" aria-haspopup="dialog">LAST PATROL ↗</button>
 <div class="ruleSelect" role="group" aria-label="Campaign rules"><button type="button" data-rule="classic">CLASSIC</button><button type="button" data-rule="realism">REALISM</button></div>
 <div class="cardText"><em>CAMPAIGN</em><h3 id="place"></h3><span id="opLine"></span></div>
 <div class="cardRow"><button id="continueBattle" class="continueSector" hidden><svg><use href="#flag"/></svg>RESUME<span></span></button><button id="deploy" class="outline"><svg><use href="#playIcon"/></svg>DEPLOY</button><button id="currentBattle" class="outline" data-page="campaign"><svg><use href="#map"/></svg>CHANGE</button></div></section>
@@ -1245,7 +1283,7 @@ kbd{display:inline-grid;place-items:center;box-sizing:border-box;min-width:2em;h
 </div>
 <section class="page fullpage" id="storyPage" hidden>
 <div class="sectionHeading"><div><small>SIX CHAPTERS &nbsp; / &nbsp; 1944–45</small><h2>THE NOTEBOOK</h2></div><span id="storyCount"></span></div>
-<div id="chapters"></div></section>
+<div id="squadKit"><strong>SQUAD WEAPONS</strong><label>BAKER <select id="buddy0"></select></label><label>REED <select id="buddy1"></select></label><small>Auto adapts to range. Press 6 or 7 to switch in combat.</small></div><div id="chapters"></div></section>
 <section class="page fullpage" id="campaign" hidden>
 <div class="sectionHeading"><div><small>106 BATTLEFIELDS &nbsp; / &nbsp; 1937–45</small><h2>BATTLE MAP</h2></div><div class="battleRules"><div class="ruleSelect" role="group" aria-label="Campaign rules"><button type="button" data-rule="classic">CLASSIC</button><button type="button" data-rule="realism">REALISM</button></div><span id="victories"></span></div></div>
 <div class="mapLayout"><div id="mapCanvas"></div>
@@ -1274,7 +1312,7 @@ kbd{display:inline-grid;place-items:center;box-sizing:border-box;min-width:2em;h
 <div id="quickBlock"><div class="listhead"><small>INSTANT MATCH</small></div><p>Jump straight into a battle. Bots hold the empty places until other players arrive.</p><button id="quick" class="outline">PLAY NOW</button></div>
 <p id="directTip">Paste a multiplayer code or invite link. For squad codes, choose Co-op Campaign.</p>
 <details id="serverChoice" hidden><summary>Server connection</summary><div class="joinRow"><input id="endpoint" type="url" placeholder="wss://your-server/arena" aria-label="WebSocket server address"><button class="outline" id="connectServer">CONNECT</button></div><button class="textButton" id="peerMode">USE DIRECT ROOMS</button></details>
-</section><section id="createBox" class="netPanel"><div class="hostHead"><h3>HOST A MATCH</h3><small id="hostType">PRIVATE ROOM</small><label class="entry" id="listingToggle">PUBLIC LOBBY<input type="checkbox" id="listed" checked></label></div>
+</section><section id="createBox" class="netPanel"><div class="hostHead"><h3>HOST A MATCH</h3><button id="modeSwitch" type="button" aria-controls="modeGrid">ALL 13 MODES</button><small id="hostType">PRIVATE ROOM</small><label class="entry" id="listingToggle">PUBLIC LOBBY<input type="checkbox" id="listed" checked></label></div>
 <div id="modeGrid" class="modeGrid" role="radiogroup" aria-label="Game mode"></div><select id="roomRules" hidden aria-hidden="true"></select>
 <div class="modePanel"><div id="serverArt" class="photo"></div><div id="modeCard" class="modeCard"></div><p id="ruleHint"></p></div>
 <div class="hostRow"><label>BATTLEFIELD<select id="roomRegion"></select></label><label>MAP SIZE<select id="roomSize"><option value="compact">Compact · 50 × 90 m</option><option value="standard" selected>Standard · 66 × 136 m</option><option value="large">Large · 80 × 182 m</option></select></label>
@@ -1299,7 +1337,7 @@ kbd{display:inline-grid;place-items:center;box-sizing:border-box;min-width:2em;h
 <div id="pairSetup"><label class="row">Battlefield<select id="duoMap"></select></label><label class="row">Mode<select id="duoRules"><option value="classic">Classic</option><option value="realism">Realism</option></select></label>
 <button class="gold" id="pairCreate">HOST CAMPAIGN</button><div class="joinRow"><input id="pairCode" maxlength="6" placeholder="SQUAD CODE" aria-label="Campaign code"><button class="gold" id="pairJoin">JOIN</button></div></div>
 <strong id="pairInvite"></strong><p id="duoStatus" role="status"></p><button id="pairStart" class="gold" hidden>START CAMPAIGN</button><button id="pairCancel" class="plain" hidden>DISCONNECT</button></section>
-<section id="funds" class="panel" hidden><small>QUARTERMASTER</small><h2>FIELD CREDITS</h2><p>Start with 450 credits. Earn 10 for each elimination, 60 for every captured sector, and 150 for a campaign victory. Win an online match for 100 bonus credits.</p><p>Three items go on sale every day. Finishes change how a weapon looks. Field gear works in the campaign and co-op, so versus matches stay even.</p><p>Two weapons can be equipped at once. Purchases and progress are saved in this browser.</p></section>
+<section id="funds" class="panel" hidden><small>QUARTERMASTER</small><h2>FIELD CREDITS</h2><p>Start with 450 credits. Earn 4 per elimination and 25 per sector. Campaign victories pay 75 extra, first-time story mission clears pay 60, and online wins pay 50.</p><p>Three items go on sale every day. Finishes change how a weapon looks. Field gear works in the campaign and co-op, so versus matches stay even.</p><p>Two weapons can be equipped at once. Purchases and progress are saved in this browser.</p></section>
 <section id="record" class="panel wide" hidden><small>1939–45</small><h2>SERVICE RECORD</h2><div id="recordRows"></div></section>
 <section id="keysPanel" class="panel wide" hidden><small>FIELD MANUAL</small><h2>CONTROLS</h2>
 <div class="sheet keySheet">
@@ -1333,7 +1371,7 @@ kbd{display:inline-grid;place-items:center;box-sizing:border-box;min-width:2em;h
 <div class="tips">
 <p><b>Take each sector</b>Clear the patrol, then hold the flag. Every capture saves a checkpoint.</p>
 <p><b>Lead your squad</b>Press 3 to attack, 4 to defend where you stand and 5 to follow you.</p>
-<p><b>Find supplies</b>Hold Tab to see weapons (blue), ammunition (gold), grenades (green) and bandages (red) in cleared sectors. Walk over fallen carriers to pick supplies up, or press E near a soldier to swap weapons.</p>
+<p><b>Find supplies</b>Hold Tab to see weapons (blue), ammunition (gold), grenades (green) and bandages (red) in cleared sectors. Walk over fallen carriers to pick supplies up, or press E to swap guns. Your old gun stays there with its ammo. Press E again to take it back. Matching weapons supply ammo instead.</p>
 <p><b>Revive a friend</b>Press B near a downed player and stay close for 2.2 seconds. It costs one bandage.</p>
 <p><b>Heavy guns</b>Flank an MG42 and press E to take it before a new gunner arrives.</p>
 <p><b>Call in aircraft</b>Each ground kill earns a point. Press Q to choose a strafing run (7), fighter-bomber (10) or heavy bombing run (14), then H to plan it. Drag from the target toward the exit and press H again. The radio needs 30 seconds between calls.</p>
@@ -2951,12 +2989,15 @@ window.SurfaceMaps=(()=>{
       forward+=(Math.max(-1,Math.min(1,state.forward??1))-forward)*chase;
       raise+=(sat(state.aim??1)-raise)*chase;
       pitch+=(Math.max(-.6,Math.min(.6,state.pitch||0))-pitch)*chase;
-      const load=sat(state.reload||0);
+      const load=sat(state.reload||0);const switching=Math.sin(Math.PI*sat(state.weaponSwap||0));
       const swap=alive*(smooth(load*4.5)-smooth((load-.73)*3.71));
       const down=alive*(1-raise)*(1-swap);
       const seating=Math.exp(-((load-.71)**2)*1650)*alive;
       cycle=Math.max(gun,cycle*Math.exp(-dt*20))*alive;
       const breath = Math.sin(time*(v===2?1.83:2.66)+phase)*alive;
+      const idle=alive*(1-walk)*(1-raise)*(1-swap);
+      const scan=idle*(.16*Math.sin(time*1.31+phase)+.095*Math.sin(time*.63-phase));
+      const leanShift=.014*idle*Math.sin(time*1.15+phase);
       const pace=leg?.73+.19*Math.cos(stride)*leg:1;
       stride += dt * (walk>0 ? (5.5 + 6.7*walk)*(v===1?1.08:v===3?.92:1)*pace : 0);
       const swing = Math.sin(stride)*walk, bounce = Math.cos(stride*2)*walk;
@@ -2966,15 +3007,15 @@ window.SurfaceMaps=(()=>{
       const y = .904 - crouch*.341 - fall*.735 - hit*.03 - (walk-bounce)*.025 + breath*.004 - hobble*.054
         - Math.sin(fall*Math.PI)*.12;
       const z = -.092*crouch - fall*.282 - stagger*.114 - bodyHit*.058;
-      coat.position.set(x,y,z);
+      coat.position.set(x+leanShift,y+breath*.003,z);
       coat.rotation.set(lean*alive+walk*forward*.062 + crouch*.212 - hit*.203 - cycle*.028*recoil - fall*1.49-pitch*alive*.17+swap*.058,
-                        swing*.091 + hit*sign*.095 - fall*sign*.176+side*walk*.19, swing*.044 - hit*sign*.11 + fall*sign*.093-side*walk*.115);
+                        scan*.32+swing*.091 + hit*sign*.095 - fall*sign*.176+side*walk*.19, swing*.044 - hit*sign*.11 + fall*sign*.093-side*walk*.115);
       head.position.set(v===2?-.053:-.043,v===2?.571:.572,v===2?.082:.055);
       head.rotation.set(-lean*alive-walk*forward*.042-crouch*.16 + hit*.18 - fall*.22-pitch*alive*.81+swap*.34,
-                        Math.sin(time*1.72+phase)*(v===2?.019:.044)-swing*.082 + fall*sign*.65-side*walk*.19+swap*.22, shoulder+hit*sign*.119);
-      arms.position.set(.017*swap,weaponHeight - walk*.02 - hit*.042-.035*down-.046*swap+.014*seating,.002-cycle*.037*recoil);
+                        scan+Math.sin(time*1.72+phase)*(v===2?.019:.044)-swing*.082 + fall*sign*.65-side*walk*.19+swap*.22, shoulder+hit*sign*.119);
+      arms.position.set(.017*swap,weaponHeight - switching*.115 - walk*.02 - hit*.042-.035*down-.046*swap+.014*seating,.002-cycle*.037*recoil);
       arms.rotation.set(-lean*alive+breath*.006+walk*carry*(1-cycle)+hit*.32-cycle*.033*recoil-crouch*.202+smooth(dead)*1.553
-                          -pitch*alive*.83+.39*down+.16*swap-.08*seating,
+                          -pitch*alive*.83+.39*down+.16*swap+.54*switching-.08*seating,
                         swing*.031 + fall*sign*.5-side*walk*.19+.244*swap+.081*down,
                         swing*.042 + sign*hit*.25 + fall*sign*.27-.47*swap+.08*seating);
       // Torso hits fold the chest, head hits tip the chin, and strikes to a
@@ -3029,7 +3070,7 @@ window.SurfaceMaps=(()=>{
       if(drape)drape(coat,boss);
     }
     update(0);
-    return {root, update, muzzle:flash, region, gun:()=>kit.gun, parts:{coat,head,arms,legs}};
+    return {root, update, muzzle:flash, region, gun:(role=v)=>role===v?kit.gun:(lib.kits[role+4]||(lib.kits[role+4]=buildKit(T,role,region,false,true))).gun, parts:{coat,head,arms,legs}};
   };
 })();
 
@@ -3255,7 +3296,7 @@ window.SoldierPack={"german":{"min":[-0.643351174387662,0,-0.17683387801133718],
     const old=figure(T,variant,region,ally),{coat,head,arms,legs}=old.parts;
     const front=old.region,v=Math.abs(variant|0)%4,id=army(region,ally),kit=ARMIES[id];
     const lib=library(T,kit.body),J=lib.joints;
-    const gun=kit.guns?.[v]?weapon(T,kit.guns[v]):null,issue=arms.material;
+    const issue=arms.material;let held=-1,gun=null;
     const root=new T.Group();root.name=old.root.name;
     const body=new T.SkinnedMesh(outfit(T,id,v,front,false),lib.cloth(kit.paint));
     body.name='uniform';body.castShadow=body.receiveShadow=true;
@@ -3336,7 +3377,12 @@ window.SoldierPack={"german":{"min":[-0.643351174387662,0,-0.17683387801133718],
       old.update(dt,state);
       const boss=v===3&&!!state.boss;
       if(armored!==boss){armored=boss;body.geometry=outfit(T,id,v,front,boss&&!ally);root.name=old.root.name}
-      if(gun&&!boss){arms.geometry=gun.geometry;arms.material=gun.material}else{arms.geometry=old.gun();arms.material=issue}
+      const index=ally&&Number.isInteger(state.issue)&&state.issue>=0&&state.issue<4?state.issue:v;
+      if(held!==index){
+        held=index;gun=kit.guns?.[index]?weapon(T,kit.guns[index]):null;
+        old.muzzle.position.set([-.082,-.087,-.082,-.079][held],[.14,.119,.14,.132][held],[1.056,.821,1.056,1.195][held]);
+      }
+      if(gun&&!boss){arms.geometry=gun.geometry;arms.material=gun.material}else{arms.geometry=old.gun(held);arms.material=issue}
       arms.updateMatrix();
       const fall=sat((state.dead||0)*1.19),alive=1-fall*fall*(3-2*fall),yaw=-.34*alive;
       const lean=coat.quaternion;
@@ -3348,7 +3394,7 @@ window.SoldierPack={"german":{"min":[-0.643351174387662,0,-0.17683387801133718],
       Q[3].copy(lean).multiply(turnY(yaw*.4)).slerp(Q[4],.5);hang(3,2);hang(4,3);
       frame.quaternion.copy(lean);
       frame.position.set(0,J[bone('thigh',1)].y,.012).sub(J[2]).applyQuaternion(lean).add(P[2]);
-      const lost=state.injuredArm==='left'?1:state.injuredArm==='right'?-1:0,[near,far]=grips[v];
+      const lost=state.injuredArm==='left'?1:state.injuredArm==='right'?-1:0,[near,far]=grips[held];
       // Losing the right arm mirrors the weapon into the left hand.
       const first=lost===-1?1:-1;
       arm(first,near,TRIGGER,false);
@@ -5847,6 +5893,13 @@ globalThis.Places=(()=>{
     const def=defs.get(id);
     return def.xs.map((x,i)=>{
       const z=ROWS[i],units=[[-3,9],[4,5],[-6,1],[1,-3],[7,-4],[-4,-7],[9,9],[-9,-5]].slice(0,[5,6,6,7,8,8,8][i]).map(([a,b])=>[x+a,z+b]);
+      const seed=[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,17)+i*13;
+      const pattern=seed%4,sign=seed%7<3?-1:1;
+      for(const [j,u] of units.entries()){
+        const dx=u[0]-x,dz=u[1]-z;
+        u[0]=x+sign*(pattern===1?dx*1.36:pattern===2?dx*.8:pattern===3?dx+dz*.46:dx);
+        u[1]=z+(pattern===1?dz*.68:pattern===2?dz*1.24:pattern===3?dz-dx*.35:dz);
+      }
       return {x,z,name:def.names[i],units};
     });
   }
@@ -6605,7 +6658,7 @@ globalThis.Places=(()=>{
       const m='rubble:c9a77b',w='plaster:e2d4b8';k.edge('both','city',{style:['roman'],h:.9});k.rear('forest',{k:['umbrella']});
       // The arena is a ring of arches you can fight inside.
       const c=k.F(-2,-26);for(let i=0;i<32;i++){const a=i*TAU/32,x=25*Math.cos(a),z=19*Math.sin(a),f=c.at(x,z),broken=a>3.5&&a<5.6,H=broken?6:17,gate=Math.abs(x)<5||Math.abs(z)<3.4;
-        f.s(m,0,H/2,0,1.8,H,3.2,-a);f.block(0,0,2,2.2,H);const A=a+TAU/64,X=25*Math.cos(A)-x,Z=19*Math.sin(A)-z;for(let y=4.4;y<H;y+=5.4)f.s(m,X,y+.4,Z,3.2,1.6,2.6,-A+Math.PI/2);if(!gate&&i%3===0)f.at(X,Z).S(m,0,0,1.8,1.8,1.05)}
+        if(i===8||i===24){f.s(m,0,H/2+2,0,1.8,H-4,3.2,-a)}else{f.s(m,0,H/2,0,1.8,H,3.2,-a);f.block(0,0,2,2.2,H)}const A=a+TAU/64,X=25*Math.cos(A)-x,Z=19*Math.sin(A)-z;for(let y=4.4;y<H;y+=5.4)f.s(m,X,y+.4,Z,3.2,1.6,2.6,-A+Math.PI/2);if(!gate&&i%3===0)f.at(X,Z).S(m,0,0,1.8,1.8,1.05)}
       for(let i=0;i<16;i++){const a=i*TAU/16;if(Math.abs(Math.cos(a))<.35||Math.abs(Math.sin(a))<.2)continue;c.at(16*Math.cos(a),11*Math.sin(a)).S(m,0,0,3,1.4,i%2?1:2.2)}
       k.arch(k.F(14,14),13,12,5,w);for(let i=0;i<9;i++)k.tree('umbrella',-46+i*11.5,20+(i%2)*9,11);k.wall(k.F(-20,10),0,0,'##W#L..L##',5,m,{ruin:1});
       k.columns(k.F(-14,-66),6,3,.75,9,w,{ruin:.3});k.columns(k.F(18,-72,1),5,3,.7,8,w,{ruin:.4,noTop:1});k.temple(k.F(25,-96),5,6,2.7,.6,7,w,{ruin:.35});for(let i=0;i<16;i++)k.put(k.n(-46,46),k.n(-92,-56),2.6,1.4,f=>{f.c(w,0,.6,0,.6,2.4,14,.6,'x');f.block(0,0,2.4,1.2,1.15)},k.pick([0,1]));
@@ -9199,7 +9252,7 @@ window.fx = (() => {
   const MAX=12, RESPAWN=3000, PROTECT=4000;
   // Well-known codes for public instant matches. Everybody tries them in the same order.
   // Raise PROTOCOL whenever rules, maps or messages change, so different versions never share a match.
-  const PROTOCOL=8,QUICK=Object.freeze([...'ABCDE'].map(c=>'QKM'+PROTOCOL+c+'4'));
+  const PROTOCOL=9,QUICK=Object.freeze([...'ABCDE'].map(c=>'QKM'+PROTOCOL+c+'4'));
   const INSTANT=Object.freeze(['tdm','dom','classic','tags','ctf','hill']),FILL=8,VOTE=12000;
   const GUNS=[[64,285],[34,93],[48,195],[47,140],[115,1150],[39,133],[32,110],[35,120],[88,720],[26,67],[45,115],[44,100]];
   // Reachable diagonal corners first. The Rhine bridge narrows to x +/-7.
@@ -9460,30 +9513,55 @@ window.fx = (() => {
       const own=r.flags[p.team],other=r.flags[1-p.team];
       goal=flagGoal(r,p,own,other);
     }
+    const face=(x,z)=>{
+      const angle=Math.atan2(x-p.x,p.z-z),gap=Math.atan2(Math.sin(angle-p.yaw),Math.cos(angle-p.yaw));
+      const limit=dt*(r.level==='hard'?5.4:r.level==='easy'?3.25:4.3);
+      p.yaw+=Math.max(-limit,Math.min(limit,gap));
+      return Math.abs(gap)<limit+.13;
+    };
+    const startX=p.x,startZ=p.z;
     p.walk=0;
     if(victim){
       if(p.lock!==victim.id){p.lock=victim.id;p.nextFire=now+delay}
-      p.yaw=Math.atan2(victim.x-p.x,p.z-victim.z);
+      const aligned=face(victim.x,victim.z);
       if(dry){
-        if(now>=p.nextFire&&distance(p,victim)<1.7){p.nextFire=now+900;p.shieldUntil=0;damage(r,p,victim,110,now)}
-      }else if(now>=p.nextFire){
+        if(aligned&&now>=p.nextFire&&distance(p,victim)<1.7){p.nextFire=now+900;p.shieldUntil=0;damage(r,p,victim,110,now)}
+      }else if(aligned&&now>=p.nextFire){
         const [power,interval]=GUNS[p.weapon];
         p.lastShot=now;p.shieldUntil=0;p.nextFire=now+Math.max(interval,delay*.63);if(r.rule.single)p.ammo--;
         if(Math.random()<chance*(1-.42*distance(p,victim)/range)*(r.flags?flagAim(r,victim):1))damage(r,p,victim,r.rule.single?200:power,now);
       }
-      if(!r.until||!r.flags&&!task&&!dry&&distance(p,victim)<range*.62)return;
+      if(!r.until)return;
+      if(!r.flags&&!task&&!dry&&distance(p,victim)<range*.62){
+        if(!p.shiftAt||now>=p.shiftAt){
+          p.shiftAt=now+1400+Math.random()*1150;
+          p.shiftSide=Math.random()<.5?-1:1;
+          p.shiftEnd=now+500+Math.random()*460;
+        }
+        const moving=now<p.shiftEnd;
+        p.crouch+=(Number(!moving&&p.slot%3!==0)-p.crouch)*Math.min(1,dt*6);
+        if(moving&&aligned){
+          const step=dt*speed*.46*p.shiftSide;
+          const x=p.x+Math.cos(p.yaw)*step,z=p.z+Math.sin(p.yaw)*step,b=SIZES[r.size];
+          if(x>b.l+.4&&x<b.r-.4&&z>b.t+.4&&z<b.b-.4&&COVER[r.region].every(o=>x<o[0]-.39||x>o[1]+.39||z<o[2]-.39||z>o[3]+.39)&&![...r.members].some(other=>other!==p&&other.hp>0&&Math.hypot(x-other.x,z-other.z)<.95)){
+            p.x=x;p.z=z;p.walk=.51;p.planAt=0;
+          }else p.shiftEnd=now;
+        }
+        return;
+      }
     }else p.lock=null;
+    p.crouch*=Math.exp(-dt*8);
     if(!goal)return;
     if(!p.route||now>=p.planAt){
       p.route=r.route(p,goal,Math.floor(p.slot/2));p.planAt=now+650+p.slot*53;
     }
-    let travel=speed*dt;
+    p.runSpeed=Math.min(speed,(p.runSpeed||0)+dt*12);let travel=p.runSpeed*dt;
     while(travel>0&&p.route.length){
       const v=p.route.at(-1),d=distance(p,v);
       if(d<.001){p.route.pop();continue}
-      if(!victim)p.yaw=Math.atan2(v.x-p.x,p.z-v.z);
+      if(!victim&&travel===p.runSpeed*dt)face(v.x,v.z);
       const k=Math.min(1,travel/d);p.x+=(v.x-p.x)*k;p.z+=(v.z-p.z)*k;
-      travel-=d;p.walk=1;if(k===1)p.route.pop();
+      travel-=d;p.walk=Math.min(1,Math.hypot(p.x-startX,p.z-startZ)/Math.max(.001,dt*speed));if(k===1)p.route.pop();
     }
   }
   function startRound(r,now,clients){
@@ -9618,7 +9696,7 @@ window.fx = (() => {
     Object.assign(p,{x,z,yaw:Math.atan2(-x,z+6),pitch:0,walk:0,crouch:0,jump:0,life:p.life+1,ammo:1,grants:0,
       ack:0,history:[],moveAt:now,budget:.9,deadUntil:0,shieldUntil:now+PROTECT,
       nextFire:now,lastShot:-Infinity,grenades:3,nextBlast:now+1200});
-    p.hp=p.maxHp=healthOf(p);
+    p.hp=p.maxHp=healthOf(p);if(p.bot){p.planAt=0;p.route=null;p.runSpeed=0;p.shiftAt=0;p.lock=null}
   }
   function orient(room,p) {
     let nearest=Infinity;
@@ -11185,10 +11263,15 @@ window.Career=(()=>{
       const missing=Array(guns.length-k.bag.length).fill(0);k.bag=k.bag.concat(missing);k.clip=k.clip.concat(missing);
     }
     const valid=(a,test,n=guns.length)=>Array.isArray(a)&&a.length===n&&a.every((v,i)=>Number.isInteger(v)&&v>=0&&test(v,i));
-    const kit=k&&valid(k.slots,v=>v<guns.length,2)&&new Set(k.slots).size===2&&valid(k.clip,(v,i)=>v<=guns[i].clip)&&valid(k.bag,(v,i)=>v<=fieldAmmo(i,true))&&Number.isInteger(k.gren)&&k.gren>=0&&k.gren<=3?k:null;
+    const kit=k&&valid(k.slots,v=>v<guns.length,2)&&new Set(k.slots).size===2&&valid(k.clip,(v,i)=>v<=guns[i].clip)&&valid(k.bag,(v,i)=>v<=fieldAmmo(i,p.rules==='realism'))&&Number.isInteger(k.gren)&&k.gren>=0&&k.gren<=(p.rules==='realism'?3:4)?k:null;
     const drops=Array.isArray(q.drops)?q.drops.slice(0,8*q.stage).filter(d=>d&&
       Number.isFinite(d.x)&&Number.isFinite(d.z)&&Number.isInteger(d.id)&&d.id>=0&&d.id<8&&
-      typeof d.taken==='boolean'&&typeof d.looted==='boolean'):[];
+      typeof d.taken==='boolean'&&typeof d.looted==='boolean').map(d=>{
+        const g=d.ground;
+        const validGun=g&&Number.isInteger(g.gun)&&guns[g.gun]&&Number.isInteger(g.clip)&&g.clip>=0&&g.clip<=guns[g.gun].clip&&
+          Number.isInteger(g.bag)&&g.bag>=0&&g.bag<=fieldAmmo(g.gun,p.rules==='realism');
+        return {...d,ground:validGun?{gun:g.gun,clip:g.clip,bag:g.bag}:null};
+      }):[];
     return {region,kit,drops,airPoints:Number.isInteger(q.airPoints)&&q.airPoints>=0&&q.airPoints<=kills?q.airPoints:0,airHP:Number.isInteger(q.airHP)&&q.airHP>=0&&q.airHP<=3?q.airHP:3,stage:q.stage,time:q.time,stats:{kills,shots,hits},hp:q.hp,bandages:q.bandages};
   }
   function saveCheckpoint({region,stage,time,stats,hp,bandages,kit,airPoints=0,airHP=3,drops=[]}) {
@@ -11197,16 +11280,17 @@ window.Career=(()=>{
     p.checkpoints[slot(region)]={stage,time,hp,bandages,kit,airPoints,airHP,drops,stats:{...stats},sector:getSectors(region)[stage].name};
     save();
   }
-  function reward(kind,region=p.region,time=0){
-    let credit=0,xp=0;
+  const payouts=Object.freeze({"kill":4,"sector":25,"win":75,"mission":60,"online":50});
+  function reward(kind,region=p.region,time=0,patrolRun=false){
+    const credit=payouts[kind]||0;let xp=0;
     switch(kind){
-      case 'kill':credit=10;xp=20;p.kills++;break;
-      case 'sector':credit=60;xp=100;p.caps++;break;
-      case 'win':credit=150;xp=250;p.wins++;if(!window.Pair?.active)delete p.checkpoints[slot(region)];
+      case 'kill':xp=20;p.kills++;break;
+      case 'sector':xp=100;p.caps++;break;
+      case 'win':xp=250;p.wins++;if(patrolRun)break;if(!window.Pair?.active)delete p.checkpoints[slot(region)];
         if(!p.cleared.includes(region))p.cleared.push(region);
         p.best[slot(region)]=Math.min(p.best[slot(region)]||Infinity,time);break;
-      case 'mission':credit=120;xp=220;break;
-      case 'online':credit=100;xp=200;p.online++;break;
+      case 'mission':xp=220;break;
+      case 'online':xp=200;p.online++;break;
     }
     p.credits+=credit;p.xp+=xp;save();return credit;
   }
@@ -11255,7 +11339,7 @@ window.Career=(()=>{
     p.loadout[slot]=id;save();return true;
   }
   const rank=()=>ranks[Math.min(Math.floor(p.xp/600),ranks.length-1)];
-  return {p,theaters,menu,guns,finishes,gear,item,owns,price,deals,buy,paint,finishOf,fieldAmmo,slot,save,equip,reward,rank,checkpoint,saveCheckpoint,get persistent(){return persistent}};
+  return {p,theaters,menu,guns,finishes,gear,item,owns,price,deals,buy,paint,finishOf,fieldAmmo,slot,save,equip,payouts,reward,rank,checkpoint,saveCheckpoint,get persistent(){return persistent}};
 })();
 
 </script><script>
@@ -11360,7 +11444,7 @@ window.IH=(()=>{
     $('#pausePanel small').textContent=online||window.Pair?.active?'MATCH CONTINUES ONLINE':'IRON HOLLOW  /  '+battle();
     $('#pausePanel h2').textContent=online||window.Pair?.active?'MATCH MENU':'PAUSED';
     clearInterval(voteTimer);
-    $('#loadName').textContent=online?'Multiplayer':api.mission?api.mission.name:window.Pair?.active?'Co-op campaign':Career.theaters[Career.p.region].name;
+    $('#loadName').textContent=checkpoint==='patrol'?'Last Patrol':online?'Multiplayer':api.mission?api.mission.name:window.Pair?.active?'Co-op campaign':Career.theaters[Career.p.region].name;
     $('#loadTip').textContent=tips[tip++%tips.length];
     mode='loading';show('');loading.hidden=false;startAudio();lock();
     const enter=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
@@ -11404,6 +11488,22 @@ window.IH=(()=>{
     $('#retry').textContent=win?'PLAY AGAIN':stage?'RETRY CHECKPOINT':'RETRY';
     $('#retry').onclick=()=>deploy(!win);
     $('#retry').disabled=false;
+    if(api.patrol){
+      $('#result h2').textContent=win?'PATROL COMPLETE':'PATROL LOST';
+      const {alive,rescues}=api.patrolScore();
+      $('#result small').textContent='PATROL   /   '+alive+' OF 3 ALIVE   /   '+rescues+' RESCUES';
+      if(win){
+        const profile=Career.p;
+        const best=profile.patrolBest??={};
+        const prev=best[profile.region];
+        if(!prev||alive>prev.alive||alive===prev.alive&&seconds<prev.seconds){
+          best[profile.region]={alive,seconds};Career.save();
+          $('#result h2').textContent='PATROL RECORD';
+        }
+      }
+      $('#retry').textContent='NEW PATROL';$('#retry').onclick=()=>deploy('patrol');
+      $('#nextBattle').hidden=true;
+    }
     if(window.Pair?.active){
       $('#nextBattle').hidden=true;
       $('#retry').disabled=Pair.guest;
@@ -11853,13 +11953,24 @@ window.ModeUI=(()=>{
         tiles.set(id,b);box.append(b);
       }
     }
-    const order=[...tiles.keys()];
+    const common=['classic','tdm','ctf','hill'],toggle=$('#modeSwitch');
+    let order=[];
+    function simplify(simple){
+      if(simple&&!common.includes(select.value))common[3]=select.value;
+      box.classList.toggle('shortList',simple);
+      for(const [id,tile] of tiles)tile.classList.toggle('suggested',common.includes(id));
+      order=[...tiles.keys()].filter(id=>!simple||common.includes(id));
+      toggle.textContent=simple?'ALL '+tiles.size+' MODES':'FEWER MODES';
+      toggle.setAttribute('aria-expanded',String(!simple));
+    }
+    toggle.onclick=()=>simplify(!box.classList.contains('shortList'));
+    simplify(true);
     box.onkeydown=e=>{
       const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!step)return;
       e.preventDefault();const next=order[(order.indexOf(select.value)+step+order.length)%order.length];
       tiles.get(next).click();tiles.get(next).focus();
     };
-    function mark(){for(const [id,b] of tiles){const on=id===select.value;b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1}onpick(select.value)}
+    function mark(){if(!order.includes(select.value))simplify(false);for(const [id,b] of tiles){const on=id===select.value;b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1}onpick(select.value)}
     select.addEventListener('change',mark);mark();
   }
   function card(box,id){
@@ -12306,7 +12417,7 @@ window.Net=(()=>{
         const win=Array.isArray(m.winners)?m.winners.includes(state.id):m.mode?m.winningTeam===state.team:m.winner===state.id;
         if(win)Career.reward('online');
         const k=m.players.find(q=>q.id===state.id)?.kills||0;
-        IH.netResults(win,m.players.slice(0,12),k*10+(win?100:0),m);break;
+        IH.netResults(win,m.players.slice(0,12),k*Career.payouts.kill+(win?Career.payouts.online:0),m);break;
       }
     }
   }
@@ -13337,6 +13448,19 @@ window.Story=(()=>{
     progress.done.push(m.id);return Career.reward('mission',m.region);
   }
   // The STORY screen.
+  const options=['Auto','Service rifle','Thompson','Scoped rifle','BAR'];
+  const preferences=()=>Career.p.squadGuns||[];
+  function setGun(i,n){
+    const v=preferences();Career.p.squadGuns=[v[0]||0,v[1]||0];Career.p.squadGuns[i]=n;Career.save();
+    $('#buddy'+i).selectedIndex=n;
+  }
+  for(const i of [0,1]){
+    const sel=$('#buddy'+i);
+    options.forEach((v,j)=>sel.add(new Option(v,j)));
+    sel.selectedIndex=options[preferences()[i]]?Number(preferences()[i]):0;
+    sel.onchange=()=>setGun(i,sel.selectedIndex);
+  }
+  IH.cycleBuddy=i=>{const n=(Number(preferences()[i]||0)+1)%options.length;setGun(i,n);return options[n]};
   const page=$('#storyPage'),list=$('#chapters'),esc=s=>s.replace(/&/g,'&amp;');
   const kinds={take:'ASSAULT',hold:'DEFEND',plant:'SABOTAGE',find:'SEARCH',cut:'SEARCH',aid:'RESCUE'};
   function refresh(){
@@ -13364,7 +13488,7 @@ window.Story=(()=>{
   const { $,view,settings:cfg }=IH, T=window.THREE;
   let region='normandy',stages=getSectors(),online=false,loadout=[0,1],earned=0,damageAngle=0,lastKill=-10,chain=0,tab=false;
   const weapons=Career.guns;
-  const give=what=>{earned+=Career.reward(what,region,time)};
+  const give=what=>{earned+=Career.reward(what,region,time,patrol)};
   const PI=Math.PI,clamp=(x,l=0,r=1)=>Math.max(l,Math.min(r,x)),rand=(a,b)=>a+Math.random()*(b-a),
     near=(a,b,k)=>a+(b-a)*clamp(k),V=(...args)=>new T.Vector3(...args),dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
   let renderer,scene,cam,arm,field,units=[],squad=[],particles=[],bombs=[],boxGeo,glowGeo,ballGeo,mats={};
@@ -13456,11 +13580,16 @@ window.Story=(()=>{
   const maxGrenades=()=>(realism?2:3)+wears('grenades'),maxBandages=()=>3+wears('medic');
   function cap(i){return online?weapons[i].bag:Career.fieldAmmo(i,realism)}
   function stock(){p.bag=weapons.map((w,i)=>loadout.includes(i)?cap(i):0);p.clip=weapons.map((w,i)=>loadout.includes(i)?w.clip:0);p.gren=maxGrenades()}
+  let patrol=false,leaderName='',rescues=0;
   function start(checkpoint,isOnline=false){
+    patrol=checkpoint==='patrol'&&!isOnline&&!duo.active&&!IH.mission;
+    IH.patrol=patrol;leaderName='HALE';rescues=0;
+    IH.patrolScore=()=>({rescues,alive:Number(p.hp>0)+friends.filter(f=>f.ready&&f.hp>0).length});
+    if(patrol)checkpoint=false;
     clearDrops();resetFront();
     tank?.dispose();tank=chief=null;
     if(!isOnline)$("#hud").classList.remove("teamBoard");
-    online=isOnline;mission=online||duo.active?null:IH.mission;realism=!online&&Career.p.rules==='realism';bandaging=0;
+    online=isOnline;mission=online||duo.active?null:IH.mission;realism=patrol||(!online&&Career.p.rules==='realism');bandaging=0;
     $('#medHUD').hidden=!realism&&!duo.active;$('#medHUD small').textContent=realism?'REALISM':'REVIVE';$('#chief').hidden=true;
     const next=online?Net.region:mission?mission.region:Career.p.region;
     clearJob();hideCast();
@@ -13512,7 +13641,7 @@ window.Story=(()=>{
     if(!online&&blocked(p.x,p.z,.37))Object.assign(p,nav.nearest(p));
     if(guest())Object.assign(p,nav.nearest({x:p.x+[0,1.8,-1.8,1.6][myId()],z:p.z-(myId()===3?1.6:0)},q=>dist(p,q)>1.2));
     stock();p.jump=p.vy=0;
-    if(realism&&saved&&snapshot.kit){
+    if(saved&&snapshot.kit&&(realism||snapshot.drops?.some(d=>d.ground))){
       const k=snapshot.kit;
       loadout=k.slots.slice();p.weapon=loadout[0];p.bag=k.bag.slice();p.clip=k.clip.slice();p.gren=k.gren;
     }
@@ -13564,14 +13693,14 @@ window.Story=(()=>{
         chief.maxHp=chief.hp=cfg.difficulty==='easy'?490:680;
       }
     });
-    initSupport(keep);postStart();
+    if(patrol&&keep){order={mode:2,owner:0,x:p.x,z:p.z};for(const f of friends.slice(0,2)){f.path=[];f.plan=0}}else initSupport(keep);postStart();
     if(duo.active&&chief)chief.hp=chief.maxHp=Math.round(chief.maxHp*(1+.5*(duo.ids.length-1)));
     $('#chief').hidden=!chief;
     if(chief){
       $('#chief b').textContent=chief.name;
       $('#chief small').textContent=tank?'HIT THE ORANGE VENTS':'HEAVY GUNNER  /  AIM HIGH';
     }
-    $('#stage').textContent=(realism?'REALISM   /   ':'')+'OBJECTIVE  '+(stage+1)+' / '+stages.length;
+    $('#stage').textContent=(patrol?'PATROL  /  ':realism?'REALISM   /   ':'')+'OBJECTIVE  '+(stage+1)+' / '+stages.length;
     $('#task').textContent=veteran&&finale?'CAPTURE THE COMMAND BUNKER':a.name;$('#marker b').textContent=$('#flagIcon b').textContent=String.fromCharCode(65+stage);
     spawnGrace=cfg.difficulty==='easy'?3.4:2.35;capture=0;enemyFire=0;
     beginJob();
@@ -13587,9 +13716,9 @@ window.Story=(()=>{
     if(p.hp<=0){Object.assign(p,nav.nearest(stages[stage-1]));p.hp=25;clear()}
     if(!realism){p.hp=100;p.bandages=maxBandages()}
     if(!realism)stock();reload=autoReload=wound=hitGrace=0;
-    const drops=oldDrops.map(({x,z,id,looted,taken})=>({x,z,id,looted,taken}));
-    snapshot={region,story:mission?.id,stage,time,drops,airPoints:points[myId()],airHP,stats:{...stats},hp:p.hp,bandages:p.bandages,kit:{slots:loadout.slice(),bag:p.bag.slice(),clip:p.clip.slice(),gren:p.gren}};if(!duo.active&&!mission)Career.saveCheckpoint(snapshot);
-    setupStage(true);announce(note||'SECTOR SECURED',chief?'FINAL SECTOR  /  '+chief.name:realism?'AMMO CARRIED OVER  /  CHECKPOINT':'+60 CR   /   RESUPPLIED   /   CHECKPOINT',2.7);
+    const drops=oldDrops.map(({x,z,id,looted,taken,ground})=>({x,z,id,looted,taken,ground}));
+    snapshot={region,story:mission?.id,stage,time,drops,airPoints:points[myId()],airHP,stats:{...stats},hp:p.hp,bandages:p.bandages,kit:{slots:loadout.slice(),bag:p.bag.slice(),clip:p.clip.slice(),gren:p.gren}};if(!duo.active&&!mission&&!patrol)Career.saveCheckpoint(snapshot);
+    setupStage(true);announce(note||'SECTOR SECURED',chief?'FINAL SECTOR  /  '+chief.name:patrol?'LAST PATROL  /  WOUNDS CARRY OVER':realism?'AMMO CARRIED OVER  /  CHECKPOINT':'+'+Career.payouts.sector+' CR   /   RESUPPLIED   /   CHECKPOINT',2.7);
   }
   function announce(msg,sub='',len=1.35,team){
     $('#note').dataset.side=team===0||team===1?team:'';
@@ -13600,7 +13729,7 @@ window.Story=(()=>{
     // News about the objective stays up long enough to read.
     if(online&&noticeTime>1.2&&chain<2)return;
     if(noticeTime<=0||!['SECTOR SECURED',...Object.values(jobDone)].includes($('#note b').textContent))
-      announce(chain===2?'DOUBLE KILL':chain===3?'TRIPLE KILL':chain>3?chain+' KILL STREAK':kind,label+'   /   +10 CR',1.2);
+      announce(chain===2?'DOUBLE KILL':chain===3?'TRIPLE KILL':chain>3?chain+' KILL STREAK':kind,label+'   /   +'+Career.payouts.kill+' CR',1.2);
   }
   function blocked(x,z,r,lift=0){
     if(tank?.blocks(x,z,r))return true;
@@ -13676,7 +13805,7 @@ window.Story=(()=>{
     hitTimer=.17;hud.hit.style.color=e.hp<=0?'#ed6a40':'#fff';fx.play('hit',.75);
     if(e.hp<=0){
       credit(owner);stats.kills++;e.dot.hidden=true;e.flash=0;give('kill');
-      if(e.boss){announce('GUNNER DOWN',e.name+'  /  +10 CR',2);return}
+      if(e.boss){announce('GUNNER DOWN',e.name+'  /  +'+Career.payouts.kill+' CR',2);return}
       confirmKill(head?'HEADSHOT':zone==='knife'?'KNIFE KILL':zone==='support'?'BARRAGE KILL':explosive?'GRENADE KILL':'ENEMY DOWN',['RIFLEMAN','ASSAULT','MARKSMAN','GUNNER'][e.role]);
     }
   }
@@ -13699,6 +13828,11 @@ window.Story=(()=>{
     bandaging=Math.max(0,bandaging-dt);
     if(!bandaging){
       if(reviving){
+        if(patrol){
+          const f=reviving;reviving=null;p.bandages--;rescues++;
+          Object.assign(f,{hp:45,dead:0,grace:time+2,path:[],plan:0,cool:.65});
+          fx.play('flag',.5);announce(f.call+' BACK IN ACTION','45 HP  /  '+p.bandages+' BANDAGES LEFT');return;
+        }
         const {pid:target,life}=reviving;reviving=null;pending=target;
         if(guest()){netTimer=0;publish(0);transmit({t:'revive',target,life})}
         else resolveRevive(myId(),target,life);
@@ -13718,7 +13852,7 @@ window.Story=(()=>{
     const destroyed=tank.hit(n,zone);
     hitTimer=.17;hud.hit.style.color=zone==='weak'?'#ffb02c':'white';fx.play('hit',.8);
     if(destroyed){
-      stats.kills++;give('kill');announce('ARMOR DESTROYED',tank.name+'  /  +10 CR',2.2)
+      stats.kills++;give('kill');announce('ARMOR DESTROYED',tank.name+'  /  +'+Career.payouts.kill+' CR',2.2)
     }else if(zone==='weak')announce('VENT HIT','CRITICAL DAMAGE',.75);
     else if(zone==='armor')announce('ARMORED','AIM FOR ORANGE VENTS',.85);
   }
@@ -14064,10 +14198,12 @@ window.Story=(()=>{
     else if(e.contact)wish=angle(e,e.contact)+Math.sin(time*1.36+e.id)*.51;
     else wish+=Math.sin(time*.88+e.id*3)*.54;
     if(e.panic>0&&waypoint)wish=bearing;
-    const turn=(e.sight?4.7:waypoint?3.6:1.93)*dt;
+    const turn=(e.sight?4.7:waypoint?3.6:1.93)*dt*(.93+.05*(e.id%4));
     e.yaw=wrap(e.yaw+clamp(wrap(wish-e.yaw),-turn,turn));
     const panic=e.panic>0,slow=e.mode==='patrol'||e.mode==='return';
     let speed=!waypoint?0:panic?3.86:slow?1.05:gear.speed;
+    if(waypoint&&route.length===1)speed*=clamp(dist(e,waypoint)/.95,.38,1);
+    if(waypoint&&!e.sight)speed*=1-.56*clamp(Math.abs(wrap(bearing-e.yaw))/2);
     if(waypoint&&route.length>1)speed=Math.min(speed,.81+dist(e,waypoint)*3.5);
     if(e.burst||e.focus>.8&&e.sight&&e.mode==='hold')speed*=.36;
     speed*=1-e.hit*.94;
@@ -14718,19 +14854,31 @@ window.Story=(()=>{
     job=null;$('#goal').classList.remove('hurry');
   }
   function beginJob(){
-    clearJob();if(!mission)return;
-    const g=mission.goals[stage-mission.from],a=stages[stage],many={find:3,cut:3,aid:1,plant:1}[g.type]||0;
+    clearJob();
+    const a=stages[stage];
+    let g=mission?.goals[stage-mission.from];
+    if(!mission){
+      if(online||duo.active||veteran||stage%2===0||stage>=stages.length-1)return;
+      const rotation=[...region].reduce((v,c)=>v+c.charCodeAt(0),Career.p.wins);
+      g=[{type:'plant',name:'DEMOLISH THE CACHE'},{type:'aid',name:'RESCUE THE SCOUT'},{type:'find',name:'RECOVER THE DISPATCH',item:'DISPATCH'}][(rotation+((stage-1)>>1))%3];
+    }
+    const many={find:3,cut:3,aid:1,plant:1}[g.type]||0;
     job={...g,phase:'fight',t:0,spots:[],prize:1+Math.floor(Math.random()*2),count:0,next:0,clock:(g.limit||0)*(cfg.difficulty==='easy'?1.35:cfg.difficulty==='hard'?.85:1)};
     const turn=stage*1.7;
+    if(!mission){job.fieldTask=true;job.phase='work'}
     for(let i=0;i<many;i++){
       const q=g.type==='plant'?nav.nearest({x:a.x-1.3,z:a.z+1},q=>dist(q,a)>1.1):
         nav.nearest(point(a,turn+i*PI*2/3,g.type==='aid'?6.5:8),q=>dist(q,a)>3.6&&job.spots.every(s=>dist(s,q)>4));
       const s=beacon(q.x,q.z,g.type==='find'||g.type==='cut'?[0x7b6a45,0x5b6146,0x776655][i]:0);
-      s.ring.visible=s.glow.visible=false;job.spots.push(s);
+      s.ring.visible=s.glow.visible=!mission;job.spots.push(s);
       if(g.type==='aid'){
         const man=cast().patient;man.root.visible=true;man.root.position.set(q.x,0,q.z);man.root.rotation.y=turn;
         man.update(0,{time,aim:0});man.update(.02,{time,aim:0,crouch:1,injuredLeg:'left'});job.man=man;
       }
+    }
+    if(!mission){
+      $('#task').textContent=g.name;
+      return
     }
     $('#stage').textContent=(realism?'REALISM   /   ':'')+'OBJECTIVE  '+(stage-mission.from+1)+' / '+mission.goals.length;
     $('#task').textContent=g.name;$('#marker b').textContent=$('#flagIcon b').textContent=String.fromCharCode(65+stage-mission.from);
@@ -14744,6 +14892,7 @@ window.Story=(()=>{
     if(job.phase==='hold')return job.t>0?(job.away?'Return to the flag  ':'Hold for ')+Math.ceil(job.t)+' s':left+(left===1?' enemy left':' enemies left');
     if(job.phase==='fuse')return 'Get clear! '+Math.max(0,Math.ceil(job.t));
     if(job.phase==='after')return 'Done';
+    if(job.fieldTask&&job.phase==='work')return ({find:'Search crates',aid:'Reach the scout',plant:'Set charge'})[job.type]+'  /  '+left+' hostile'+(left===1?'':'s');
     if(left)return clock+left+(left===1?' enemy left':' enemies left');
     if(job.phase==='work')return job.type==='find'?'Search the marked crates':job.type==='cut'?(job.spots.length-job.count)+' to go':job.type==='aid'?'Reach the wounded man':'Set the charge';
     return clock+(capture?'Capturing… '+Math.floor(capture/1.45*100)+'%':'Move to the flag');
@@ -14759,6 +14908,9 @@ window.Story=(()=>{
       spot=q;if(!clearShot(V(q.x,1.5,q.z),cam.position)&&!clearShot(V(q.x,.5,q.z),cam.position))break;
     }
     if(!spot)return;
+    // A counterattack reuses a fallen soldier. Keep swapped equipment at the old location.
+    if(e.ground&&!e.taken)keepDrop(e);
+    e.ground=null;
     const yaw=angle(spot,a);
     Object.assign(e,{x:spot.x,z:spot.z,hp:e.role===3?110:90,dead:0,hit:0,flash:0,walk:0,crouch:0,yaw,look:yaw,aim:0,vx:0,vz:0,path:[],plan:0,stuck:0,pressure:0,panic:0,seen:0,focus:0,
       injuredArm:null,injuredLeg:null,fallingBack:0,hitZone:null,rounds:roles[e.role].load,loading:0,cool:rand(.8,1.6),burst:0,sight:false,looted:false,taken:false,memory:0});
@@ -14769,7 +14921,8 @@ window.Story=(()=>{
   // Returns true once the objective is complete.
   function jobTick(dt,left){
     const a=stages[stage],g=job;
-    Story.listen(dt);
+    if(mission)Story.listen(dt);
+    if(g.phase==='secure')return left===0;
     if(g.limit&&g.clock>0&&(g.phase==='fight'||g.phase==='flag')){
       const whole=Math.ceil(g.clock);g.clock-=dt;
       if(whole<=10&&Math.ceil(g.clock)<whole)fx.play('click',.9);
@@ -15023,6 +15176,7 @@ window.Story=(()=>{
     effects(dt);
     if(online){Net.pose(p);draw(dt);return}
     support(dt);let left=enemies(dt);publish(dt);
+    if(patrol&&p.hp<=0&&takeCommand()){draw(dt);return}
     if(p.hp<=0){
       if(!duo.active||!guest()&&mates.every(f=>f.ready&&f.hp<=0)){
         transmit({t:'defeat'});failMission();return
@@ -15031,8 +15185,14 @@ window.Story=(()=>{
     const bunker=veteran&&stage===stages.length-1;
     const zone=bunker?posts[stage]:stages[stage],range=dist(p,zone);
     const inside=f=>bunker?Math.abs(f.x-zone.x)<1.55&&Math.abs(f.z-zone.z)<1.1:dist(f,zone)<=3.5;
-    if(mission){
-      const done=jobTick(dt,left);if(IH.mode!=='playing')return;
+    if(job){
+      let done=jobTick(dt,left);
+      if(done&&job.fieldTask&&left){
+        done=false;job.phase='secure';
+        if(job.man)job.man.root.visible=false;
+        $('#task').textContent='SECURE THE AREA';
+        announce('TASK COMPLETE','CLEAR REMAINING HOSTILES',1.8);
+      }if(IH.mode!=='playing')return;
       $('#captureProgress').hidden=!capture;$('#captureProgress i').style.width=clamp(capture/1.45)*100+'%';
       if(done){capture=1.45;advance();if(IH.mode!=='playing')return}
       draw(dt);return;
@@ -15090,7 +15250,7 @@ window.Story=(()=>{
     ret.style.opacity=clamp(1-zoom*1.29)*clamp(1-p.sprint*1.3)*(reload?0:1);
     ret.style.setProperty('--spread',(-12-p.speed*4-kick*12)+'px');
     const low=p.clip[i]<=weapons[i].clip*.25&&p.bag[i];
-    set(prompt,bandaging?'BANDAGING   '+Math.round(100*(1-bandaging/2.2))+'%':realism&&p.hp<49&&p.bandages&&!reload&&!fire&&!aim?(IH.touch?'TAP TO BANDAGE':'[ B ]  BANDAGE'):reload?'RELOADING  '+Math.floor(reload*100)+'%':!p.clip[i]&&!p.bag[i]?online&&Net.rule.single?(IH.touch?'NO BULLETS  /  USE YOUR KNIFE':'NO BULLETS  /  [ V ] KNIFE'):'EMPTY  /  SWITCH WEAPON':low&&!IH.touch?'[ R ]  RELOAD':!online&&len<3.5&&left?'CLEAR THE AREA':'');
+    set(prompt,bandaging?'BANDAGING   '+Math.round(100*(1-bandaging/2.2))+'%':realism&&p.hp<49&&p.bandages&&!reload&&!fire&&!aim?(IH.touch?'TAP TO BANDAGE':'[ B ]  BANDAGE'):reload?'RELOADING  '+Math.floor(reload*100)+'%':!p.clip[i]&&!p.bag[i]?online&&Net.rule.single?(IH.touch?'NO BULLETS  /  USE YOUR KNIFE':'NO BULLETS  /  [ V ] KNIFE'):'EMPTY  /  SWITCH WEAPON':low&&!IH.touch?'[ R ]  RELOAD':!online&&len<3.5&&left&&job?.phase!=='work'?'CLEAR THE AREA':'');
     if(plotting&&(barrage||p.hp<=0))closePlot();
     const run=barrage||mark;
     fieldPrompt();window.drawRadar?.(p,field,squad,a,online,time,bombs,oldDrops,tab||plotting,posts.filter(q=>(q.sector??q.index)<=stage),raid,realism||duo.active,run?{...run,pattern:pattern(run.kind)}:null,friends);frontHUD();
@@ -15137,9 +15297,9 @@ window.Story=(()=>{
       // A squadmate already close by walks on from there. Only the fallen and the lost rejoin beside the player.
       const f=friends[i],stay=keep&&f.hp>0&&f.pid===slots[i-2]&&dist(f,p)<45&&!blocked(f.x,f.z,.32);
       const spawn=stay?{x:f.x,z:f.z}:nav.nearest(point(p,-p.yaw+(i?1:-1)*1.15,2.65));
-      Object.assign(f,spawn,{id:i,pid:slots[i-2],human:i>=2,life:0,hp:100,y:1.62,crouch:0,sprint:0,yaw:PI-p.yaw,walk:0,dead:0,flash:0,cool:1+i,plan:0,path:[],grace:0,ready:i<2});
+      Object.assign(f,spawn,{id:i,pid:slots[i-2],human:i>=2,life:0,hp:100,y:1.62,crouch:0,sprint:0,yaw:PI-p.yaw,walk:0,dead:0,flash:0,cool:1+i,plan:0,path:[],grace:0,ready:i<2,vx:0,vz:0,aim:0,forward:0,strafe:0,pitch:0,stall:0,burst:0,mag:null,reloadLeft:0,swap:0,swapLock:0,issue:mission&&i<2&&Career.p.squadGuns?.[i]?Career.p.squadGuns[i]-1:i%2});
       f.dot.className='friend';f.dot.textContent='';f.dot.hidden=true;f.body.root.visible=f.ready;f.body.root.position.set(f.x,0,f.z);
-      if(f.human)mates.push(f);
+      f.call=i?'REED':'BAKER';if(f.human)mates.push(f);
     }
   }
   duo.onleave=id=>{
@@ -15170,7 +15330,7 @@ window.Story=(()=>{
     return point(anchor,(anchor===p?-p.yaw:PI-anchor.yaw)+side*1.19,3);
   }
   const canReach=(a,b)=>a&&b&&a.hp>0&&b.hp<=0&&dist(a,b)<=2.6&&clearShot(V(a.x,a.y,a.z),V(b.x,.53,b.z));
-  const patient=()=>mates.filter(f=>f.ready&&canReach(p,f)).sort((a,b)=>dist(p,a)-dist(p,b))[0];
+  const patient=()=>(patrol?friends:mates).filter(f=>f.ready&&canReach(p,f)).sort((a,b)=>dist(p,a)-dist(p,b))[0];
   function completeRevive(m){
     const target=human(m.target);
     if(target&&target.life===m.life){
@@ -15206,10 +15366,10 @@ window.Story=(()=>{
     for(const e of oldDrops)e.dot.remove();
     oldDrops.length=0;
   }
-  function keepDrop({x,z,id,looted=false,taken=false}){
+  function keepDrop({x,z,id,looted=false,taken=false,ground=null}){
     if(taken&&looted)return;
     const dot=document.createElement('i');dot.hidden=true;hud.pings.append(dot);
-    oldDrops.push({x,z,id,grenade:id===0,role:id%4,hp:0,looted,taken,dot,archived:true});
+    oldDrops.push({x,z,id,ground,grenade:id===0,role:id%4,hp:0,looted,taken,dot,archived:true});
   }
   // One carrier per sector and a second in the boss sector. Each player loots independently.
   function grenadeAvailable(e){
@@ -15229,22 +15389,42 @@ window.Story=(()=>{
       if(!p.clip[p.weapon])beginReload();
     }
   }
-  const drop=e=>[e.id%8?2:0,1,4,3][e.role];
+  // One persistent weapon per pickup point, separate from its supply pickup.
+  const drop=e=>e.ground?.gun??[e.id%8?2:0,1,4,3][e.role];
+  function groundGun(e){
+    if(e.ground)return e.ground;
+    const gun=drop(e),clip=weapons[gun].clip;
+    return {gun,clip,bag:Math.min(cap(gun),clip*(realism?1:2))};
+  }
+  function useful(e){
+    const i=drop(e);
+    return !loadout.includes(i)||p.clip[i]<weapons[i].clip||p.bag[i]<cap(i);
+  }
   function nearby(){
     return squad.concat(oldDrops).filter(e=>e.hp<=0&&!e.boss&&!e.taken&&dist(p,e)<2.15&&clearShot(cam.position,V(e.x,.45,e.z)))
-      .sort((a,b)=>dist(a,p)-dist(b,p))[0];
+      .sort((a,b)=>Number(useful(b))-Number(useful(a))||dist(a,p)-dist(b,p))[0];
   }
   function takeWeapon(){
-    const e=nearby();if(!e||switching||knifeTime||bandaging||p.hp<=0)return;
-    const i=drop(e),w=weapons[i];
+    const e=nearby();if(!e||mounted||switching||knifeTime||bandaging||p.hp<=0)return;
+    const {gun:i,clip,bag}=groundGun(e),w=weapons[i];
     if(loadout.includes(i)){
-      if(p.clip[i]===w.clip&&p.bag[i]>=cap(i)){announce('AMMO FULL',w.name);return}
-      const total=p.clip[i]+p.bag[i]+w.clip;
-      p.clip[i]=w.clip;p.bag[i]=Math.min(cap(i),total-w.clip);
-    }else{
-      loadout[loadout.indexOf(p.weapon)]=i;p.clip[i]=w.clip;p.bag[i]=0;
+      const room=w.clip+cap(i)-p.clip[i]-p.bag[i],n=Math.min(room,clip+bag);
+      if(!n){announce(room?'NO ROUNDS':'AMMO FULL',w.name);return}
+      const total=p.clip[i]+p.bag[i]+n;
+      p.clip[i]=Math.min(total,w.clip);p.bag[i]=total-p.clip[i];
+      const left=clip+bag-n;
+      e.taken=left===0;
+      e.ground=left?{gun:i,clip:Math.min(clip,left),bag:Math.max(0,left-clip)}:null;
+      if(p.weapon===i)reload=autoReload=0;
+      announce('+'+n+' ROUNDS',w.name,1);return;
     }
-    e.taken=true;reload=autoReload=0;knifeOut=false;changeWeapon(i);announce(w.name,'FIELD PICKUP',1);
+    const old=p.weapon,slot=loadout.indexOf(old);
+    if(slot<0)return;
+    e.ground={gun:old,clip:p.clip[old],bag:p.bag[old]};
+    loadout[slot]=i;p.clip[old]=p.bag[old]=0;
+    p.clip[i]=clip;p.bag[i]=bag;
+    reload=autoReload=0;knifeOut=false;changeWeapon(i);p.weapon=i;
+    announce(w.name,'LEFT '+weapons[old].name+' HERE',1.2);
   }
   function fieldPrompt(){
     set($('#takeGun'),'TAKE');
@@ -15254,7 +15434,7 @@ window.Story=(()=>{
       d.hidden=true;
       const grenade=grenadeAvailable(u);
       const supply=!u.looted&&(med||ammo||grenade);
-      if(u.boss||(!supply&&(!u.archived||u.taken))||dist(u,p)>14)continue;
+      if(u.boss||(!supply&&(!u.archived&&!u.ground||u.taken))||dist(u,p)>14)continue;
       const pos=V(u.x,.64,u.z);if(!clearShot(cam.position,pos))continue;
       pos.project(cam);if(pos.z<0||pos.z>1)continue;
       d.className='supply';d.textContent=!supply?'E':grenade?'G':med?'+':'III';d.hidden=false;
@@ -15262,17 +15442,23 @@ window.Story=(()=>{
     }
     const e=!online&&nearby();$('#takeGun').hidden=!e;
     if(e&&!reload&&!switching&&!bandaging){
-      const i=drop(e);
-      set(prompt,(IH.touch?'':'[ E ]  ')+(loadout.includes(i)?'SALVAGE ':'TAKE ')+weapons[i].name);
+      const {gun:i,clip,bag}=groundGun(e),same=loadout.includes(i);
+      const verb=same?(useful(e)?'SALVAGE':'FULL'):'SWAP';
+      set($('#takeGun'),same?'AMMO':'SWAP');
+      set(prompt,(IH.touch?'':'[ E ]  ')+verb+'  '+weapons[i].name+'  '+clip+' / '+bag);
     }
     if(!online){
       const target=patient();
       if(p.hp<=0)set(prompt,'DOWN  /  WAIT FOR A TEAMMATE WITH A BANDAGE');
-      else if(bandaging&&reviving)set(prompt,'REVIVING P'+(reviving.pid+1)+'  '+Math.round(100*(1-bandaging/2.2))+'%');
-      else if(target&&!bandaging)set(prompt,p.bandages?(IH.touch?'TAP BANDAGE':'[ B ]')+'  REVIVE P'+(target.pid+1)+'  /  1 BANDAGE':'NO BANDAGES');
-      const roster=friends.filter(f=>f.ready).map(f=>(f.human?'P'+(f.pid+1):['BAKER','REED'][f.id])+' '+(f.hp>0?Math.ceil(f.hp):'DOWN'));
-      set($('#squadInfo'),(duo.active?'YOU P'+(myId()+1)+'  /  ':'')+roster.join('  /  '));
+      else if(bandaging&&reviving)set(prompt,'REVIVING '+(patrol?reviving.call:'P'+(reviving.pid+1))+'  '+Math.round(100*(1-bandaging/2.2))+'%');
+      else if(target&&!bandaging)set(prompt,p.bandages?(IH.touch?'TAP BANDAGE':'[ B ]')+'  REVIVE '+(patrol?target.call:'P'+(target.pid+1))+'  /  1 BANDAGE':'NO BANDAGES');
+      const roster=friends.filter(f=>f.ready).map(f=>(f.human?'P'+(f.pid+1):f.call)+' '+(f.hp>0?Math.ceil(f.hp):'DOWN'));
+      set($('#squadInfo'),(patrol?leaderName+'  /  ':duo.active?'YOU P'+(myId()+1)+'  /  ':'')+roster.join('  /  '));
       $('#orders').dataset.mode=String(order.mode);
+      for(const i of [0,1]){
+        const btn=$('#arm'+i);btn.hidden=!mission;
+        if(mission)set(btn,(IH.touch?'':(6+i)+' ')+(i?'REED':'BAKER')+' · '+['RIFLE','SMG','SCOPE','BAR'][friends[i].issue])
+      }
       set($('#commandLabel'),labels[order.mode]+(duo.active?'  ·  P'+(order.owner+1):''));
     }
   }
@@ -15303,33 +15489,101 @@ window.Story=(()=>{
       o.material.opacity=(fire?1:Math.min(1,u*9)*.81)*(1-u)*(fire?1:clamp((o.position.distanceTo(cam.position)-.6)/o.scale.x));
     }
   }
+  const buddyArms=[
+    {clip:8,reload:1.75,delay:1.1,burst:1,accuracy:.67,damage:21},
+    {clip:30,reload:2.05,delay:1.32,burst:3,accuracy:.49,damage:11},
+    {clip:5,reload:2.5,delay:1.94,burst:1,accuracy:.84,damage:34},
+    {clip:20,reload:2.65,delay:1.52,burst:2,accuracy:.61,damage:18}
+  ];
+  function buddyMove(f,q,a,dt){
+    const ox=f.x,oz=f.z;
+    const speed=q?Math.min(dist(f,p)>9?6.2:4.05,dist(q,f)*(f.path.length===1?3:7)):0;
+    let vx=Math.sin(a)*speed,vz=Math.cos(a)*speed;
+    for(const other of [p,...friends]){
+      if(other===f||other.hp<=0||other!==p&&!other.ready)continue;
+      const d=dist(f,other);
+      if(d<1.45){
+        const force=(1.45-d)*3.4/Math.max(.1,d);
+        vx+=(f.x-other.x)*force;vz+=(f.z-other.z)*force;
+      }
+    }
+    const k=1-Math.exp(-dt*10);
+    f.vx=near(f.vx,vx,k);f.vz=near(f.vz,vz,k);
+    move(f,f.vx*dt,f.vz*dt,.32);
+    const dx=f.x-ox,dz=f.z-oz,len=Math.hypot(dx,dz);
+    f.stall=q&&len<dt*.16?f.stall+dt:0;
+    if(f.stall>.42){f.plan=0;f.stall=0;f.vx=f.vz=0;f.path=[]}
+    const s=Math.sin(f.yaw),c=Math.cos(f.yaw);
+    f.walk=near(f.walk,clamp(len/Math.max(.001,dt*3.2)),k);
+    f.forward=(dx*s+dz*c)/Math.max(.001,len);f.strafe=(dx*c-dz*s)/Math.max(.001,len);
+  }
+  function buddyAim(f,target,q,a,dt){
+    const range=target?dist(f,target):0,choice=mission?Career.p.squadGuns?.[f.id]||0:0;
+    const desired=choice?choice-1:!mission||!target?f.issue:range<10?1:range>22?2:range>14&&range<19?(f.id?3:0):f.issue;
+    f.swapLock-=dt;
+    if(!f.swap&&f.swapLock<=0&&desired!==f.issue){
+      f.swap=.65;f.swapLock=4;f.pendingIssue=desired;f.burst=0;f.reloadLeft=0;
+    }
+    if(f.swap>0){
+      f.swap=Math.max(0,f.swap-dt);
+      if(f.swap<.325&&f.issue!==f.pendingIssue){f.issue=f.pendingIssue;f.mag=null}
+    }
+    const gun=buddyArms[f.issue];
+    if(f.mag==null)f.mag=gun.clip;
+    if(f.reloadLeft>0){f.reloadLeft=Math.max(0,f.reloadLeft-dt);if(!f.reloadLeft)f.mag=gun.clip}
+    const scan=Math.sin(time*(f.id?.95:.72)+f.id*2)*.29;
+    const yaw=target?angle(f,target):q?a:angle(f,stages[stage])+scan;
+    const rate=target?5.3:q?4:1.65;
+    f.yaw=wrap(f.yaw+clamp(wrap(yaw-f.yaw)*(1-Math.exp(-dt*10)),-dt*rate,dt*rate));
+    f.pitch=near(f.pitch,target?Math.atan2(-.19-(target.crouch||0)*.34,range):0,dt*7);
+    f.crouch=near(f.crouch,!q&&(f.reloadLeft||order.mode===1||target&&range>14)?1:0,dt*5);
+    f.aim=near(f.aim,target&&!f.swap&&!f.reloadLeft?1:0,dt*9);
+    f.cool-=dt;f.flash=clamp(f.flash-dt*8);
+    if(!target||f.swap||f.reloadLeft||f.cool>0||Math.abs(wrap(yaw-f.yaw))>.16||spawnGrace>=.8)return null;
+    if(!f.burst)f.burst=Math.min(gun.burst,f.mag);
+    f.mag--;f.burst--;
+    f.cool=f.burst?.115:gun.delay*rand(.87,1.26)*(order.mode===0?.84:1.1);
+    if(!f.mag)f.reloadLeft=gun.reload;
+    return gun;
+  }
+
+  function takeCommand(){
+    const next=friends.filter(f=>f.ready&&f.hp>0&&!f.human).sort((a,b)=>b.hp-a.hp)[0];
+    if(!next)return false;
+    const fallen={x:p.x,z:p.z,yaw:PI-p.yaw,call:leaderName};
+    clear();if(mounted){mounted.owner=-1;mounted=null}
+    Object.assign(p,{x:next.x,z:next.z,hp:next.hp,yaw:PI-next.yaw,pitch:0,y:1.62,jump:0,vy:0,speed:0,crouch:0,sprint:0,fuse:0});
+    leaderName=next.call;
+    Object.assign(next,fallen,{hp:0,dead:0,flash:0,path:[],plan:0,vx:0,vz:0,burst:0});
+    reload=autoReload=switching=bandaging=wound=capture=zoom=kick=flash=0;
+    reviving=pending=null;spawnGrace=hitGrace=1.6;nextShot=.25;
+    updateCamera(0);announce(leaderName+' IN COMMAND',fallen.call+' DOWN  /  RETURN WITH A BANDAGE',2.6);
+    return true;
+  }
   function support(dt){
     for(const f of friends){
       if(!f.ready)continue;
       if(!guest()&&!f.human&&f.hp>0){
         const side=f.id?1:-1;
         if((f.plan-=dt)<=0){
-          f.plan=.65;
+          f.plan=rand(.45,.8);
           const goal=nav.nearest(destination(f,side));
           f.path=dist(f,goal)>1.5?nav.path(f,goal):[];
         }
         while(f.path.length&&dist(f,f.path[0])<.38)f.path.shift();
         const q=f.path[0],a=q?angle(f,q):0;
-        if(q){const v=(dist(f,p)>9?6.6:4.2)*dt;move(f,Math.sin(a)*v,Math.cos(a)*v,.32)}
-        f.walk=near(f.walk,q?1:0,dt*8);
+        buddyMove(f,q,a,dt);
         const infantry=squad.filter(e=>e.hp>0&&dist(f,e)<31&&clearShot(eye(f),eye(e))).sort((a,b)=>dist(a,f)-dist(b,f))[0];
         const target=infantry||(order.mode===0&&tank?.hp>0&&dist(f,tank)<32&&clearShot(eye(f),V(tank.x,1.3,tank.z))?tank:null);
-        const yaw=target?angle(f,target):q?a:PI-p.yaw;
-        f.yaw+=wrap(yaw-f.yaw)*clamp(dt*9);f.aim=target?1:0;
-        f.cool-=dt;f.flash=clamp(f.flash-dt*8);
-        if(target&&f.cool<=0&&Math.abs(wrap(yaw-f.yaw))<.18&&spawnGrace<.8){
-          f.cool=order.mode===0?rand(.8,1.4):rand(1.05,1.95);f.flash=1;fx.play('rifle',.17);
+        const gun=buddyAim(f,target,q,a,dt);
+        if(gun){
+          f.flash=1;fx.play(gun.burst>1?'smg':'rifle',.17);
           const origin=eye(f,1.38),dir=(target===tank?V(tank.x,1.3,tank.z):eye(target,1.16)).sub(origin);
           for(let j=1;j<=6;j++)spark(origin.clone().addScaledVector(dir,j/7),V(),.084,'tracer',.044);
           if(target===tank){
             if(tank.hp<=5)strikeArmor(36,'armor');else tank.hit(36,'armor');
-          }else if(Math.random()<.66){
-            const n=target.boss?6:19;
+          }else if(Math.random()<gun.accuracy*(1-.22*f.walk)){
+            const n=target.boss?Math.ceil(gun.damage*.31):gun.damage;
             if(target.hp<=n)damage(target,n,false,false,'body',null,-1);
             else{target.hp-=n;target.hit=.42;target.seen=.5}
           }
@@ -15337,9 +15591,9 @@ window.Story=(()=>{
       }
       if(f.hp<=0)f.dead=clamp(f.dead+dt*1.5);
       renderUnit(f,dt);
-      const down=f.human&&f.hp<=0;
-      f.dot.className=f.human?'playerTag'+(down?' rescue':''):'friend';
-      if(f.human)set(f.dot,(down?'+  ':'')+'P'+(f.pid+1)+'  '+Math.round(dist(f,p))+'m');
+      const down=(patrol||f.human)&&f.hp<=0;
+      f.dot.className=f.human||down?'playerTag'+(down?' rescue':''):'friend';
+      if(patrol)set(f.dot,down?'+  '+f.call+'  '+Math.round(dist(f,p))+'m':'');else if(f.human)set(f.dot,(down?'+  ':'')+'P'+(f.pid+1)+'  '+Math.round(dist(f,p))+'m');
       const loc=V(f.x,down?.8:(f.human?1.93:2.25)+(f.jump||0),f.z).project(cam);
       if(f.human&&!down)loc.y=clamp(loc.y,-.8,.78);
       if(down){
@@ -15360,7 +15614,7 @@ window.Story=(()=>{
     const far=dist(root.position,e),u=(guest()||e.human)&&far<3&&(far<.8||!throughWall(root.position,e))?1-Math.exp(-dt*22):1;
     root.position.lerp(V(e.x,e.jump||0,e.z),u);
     root.rotation.y+=wrap(e.yaw-root.rotation.y)*u;
-    e.body.update(dt,{time,walk:e.walk,forward:1,aim:e.aim,flash:e.flash,crouch:e.crouch,dead:e.dead,hit:e.hit,boss:e.boss,injuredArm:e.injuredArm,injuredLeg:e.injuredLeg});
+    e.body.update(dt,{time,walk:e.walk,forward:e.forward??1,side:e.strafe||0,pitch:e.pitch||0,issue:e.issue,weaponSwap:e.swap?1-e.swap/.65:0,reload:e.reloadLeft>0?1-e.reloadLeft/buddyArms[e.issue].reload:0,aim:e.aim,flash:e.flash,crouch:e.crouch,dead:e.dead,hit:e.hit,boss:e.boss,injuredArm:e.injuredArm,injuredLeg:e.injuredLeg});
   }
   function tactics(e,dt,diff){
     let target=p,range=p.hp>0&&clearShot(eye(e),cam.position)?dist(e,p):Infinity;
@@ -15399,7 +15653,7 @@ window.Story=(()=>{
     }
   }
   function failMission(){if(mission){Story.hush();IH.storyEnd(false,report());return}IH.finish(false,stage,stats.kills,time,stats.shots,stats.hits,earned)}
-  const encode=e=>[e.x,e.z,e.yaw,e.hp,e.walk,e.flash,e.crouch,e.aim,e.hit,e.injuredArm,e.injuredLeg,e.hitZone];
+  const encode=e=>[e.x,e.z,e.yaw,e.hp,e.walk,e.flash,e.crouch,e.aim,e.hit,e.injuredArm,e.injuredLeg,e.hitZone,e.forward,e.strafe,e.pitch];
   function publish(dt){
     if(!duo.active||(netTimer-=dt)>0)return;
     netTimer=.065;
@@ -15411,7 +15665,7 @@ window.Story=(()=>{
   function decode(e,a){
     if(a[5]>.25||e.hp>a[3])e.seen=1.25;
     if(e.hp>0&&a[3]<=0){e.body.root.position.set(a[0],0,a[1]);e.dot.hidden=true}
-    [e.x,e.z,e.yaw,e.hp,e.walk,e.flash,e.crouch,e.aim,e.hit,e.injuredArm,e.injuredLeg,e.hitZone]=a;
+    [e.x,e.z,e.yaw,e.hp,e.walk,e.flash,e.crouch,e.aim,e.hit,e.injuredArm,e.injuredLeg,e.hitZone,e.forward,e.strafe,e.pitch]=a;
   }
   duo.ondata=(m,id)=>{
     if(!duo.active||stage!==m.stage||!['playing','paused'].includes(IH.mode))return;
@@ -15600,13 +15854,21 @@ window.Story=(()=>{
     let sens=.000052*cfg.sensitivity*(1-zoom*.52);p.yaw+=dx*sens;p.pitch=clamp(p.pitch-dy*sens*(cfg.invert?-1:1),-1.26,mounted?.aa?1.55:1.21);
     mx=clamp(mx+dx*.009,-1,1);my=clamp(my+dy*.009,-1,1);
   }
-  for(const btn of IH.all('#orders button'))btn.onpointerdown=e=>{
+  for(const i of [0,1]){
+    const btn=$('#arm'+i);btn.onpointerdown=e=>{if(IH.mode==='playing'&&mission){e.preventDefault();e.stopPropagation();action('Digit'+(6+i))}}
+  }
+  for(const btn of IH.all('#orders [data-order]'))btn.onpointerdown=e=>{
     if(IH.mode==='playing'){e.preventDefault();command(+btn.dataset.order)}
   };
   if($('#flightChoice'))$('#flightChoice').onpointerdown=e=>{if(veteran&&IH.mode==='playing'){e.preventDefault();action('KeyQ')}};
   if($('#fireMission'))$('#fireMission').onpointerdown=e=>{if(veteran&&IH.mode==='playing'){e.preventDefault();action('KeyH')}};
   function action(code){
     if(p.hp<=0)return;
+    if(mission&&/^Digit[67]$/.test(code)){
+      const i=Number(code[5])-6,choice=IH.cycleBuddy(i);
+      friends[i].swapLock=0;
+      announce(i?'REED':'BAKER',choice.toUpperCase(),1.4);return
+    }
     if(/^Digit[345]$/.test(code))command(+code[5]-3);
     if(code==='KeyV'&&!(online&&Net.rule.noBlade))drawKnife();
     if(code==='KeyQ'&&veteran)selectedFlight=(selectedFlight+1)%flights.length;
@@ -16125,5 +16387,23 @@ The steel color map is an original Material Maker 1.8 render.
 Material Maker https://www.materialmaker.org/
 Texture channel layout follows the ArmorPaint generic export preset.
 https://github.com/armory3d/armory/tree/main/paint/assets/export_presets
+</script><dialog id="patrolBrief" aria-labelledby="patrolTitle">
+<small id="patrolMap"></small><h2 id="patrolTitle">LAST PATROL</h2>
+<p>Lead Hale, Baker and Reed across every sector in one run. Order them to hold cover with <b>4</b> before you push.</p>
+<p>If you fall, take over the healthiest survivor at their position. Your squad shares one kit. Get within 2.6 m of a casualty and press <b>B</b> or tap the bandage to revive them. Step away to heal yourself.</p>
+<p>Friendly fire is on. Wounds carry over. Lose all three and the patrol ends. Your campaign checkpoint stays safe.</p>
+<small id="patrolBest"></small><footer><button id="patrolBack">BACK</button><button id="patrolGo">DEPLOY</button></footer></dialog>
+<script>
+(()=>{
+ const d=document.getElementById('patrolBrief');
+ document.getElementById('patrolOpen').onclick=()=>{
+ document.getElementById('patrolMap').textContent='SOLO   /   '+Career.theaters[Career.p.region].name.toUpperCase();
+ const best=Career.p.patrolBest?.[Career.p.region];
+ document.getElementById('patrolBest').textContent=best?'Best finish   /   '+best.alive+' of 3 alive   ·   '+Math.floor(best.seconds/60)+':'+String(Math.floor(best.seconds%60)).padStart(2,'0'):'Bring all three home. Time breaks a tie.';
+ d.showModal()};
+ d.onkeydown=e=>e.stopPropagation();
+ document.getElementById('patrolBack').onclick=()=>d.close();
+ document.getElementById('patrolGo').onclick=()=>{d.close();IH.deploy('patrol')};
+})();
 </script></body></html>
 
